@@ -906,7 +906,7 @@ html.es-darkfix canvas {
     <header class="top">
       <div class="top-title">
         <span>偶像梦幻祭 · 资料库</span>
-        <span class="ver" id="libVer">v2.9.56</span>
+        <span class="ver" id="libVer">v2.9.57</span>
       </div>
       <input type="text" class="search" id="libSearch" placeholder="搜索卡名 / 角色 / 卡池…" />
       <span class="top-btns">
@@ -4037,7 +4037,17 @@ window.ES_HEAD_NAME = {"HiMERU":"HiMERU","エス":"Esu","カンナ":"Kanna","ユ
 
   // —— 版本日志（与 pet.js / CHANGELOG.md 同步）——
   const CHANGELOG = [
-      { ver: "2.9.33", date: "2026-11-05", note: "修复键位显示bug，支持两种数据格式；夜色狂想活动移到往期" },
+      { ver: "2.9.57", date: "2026-11-27", items: [
+    "活动情报更新至 11-27：国服当期补 Another招募 WORLD REVIVE ★5 天祥院英智、招募 Lo-Fi BEATS ★5 涟纯；日服当期补 スカウト！明鏡止水 ★5 逆先夏目",
+    "近40天补入：Stage 宗 ★5 斋宫宗、复刻 Sending Love ★5 白鸟蓝良、独角兽王子与兔子 ★5 Yume；对应活动横幅同步更新",
+    "数据体检：6 张过期卡片、9 条过期横幅由当期降级到近30天；修正图路径与 imgReady 标记矛盾，未取得官方图的条目一律占位不裂图",
+    "修复横幅图 404 时 onerror 兜底回调取到空父节点抛 TypeError、中断后续渲染的问题（加父节点判空）",
+    "补入 Stage：蓝良 ★5 白鸟蓝良【通往理想的道路】；官方横幅入库 3 张（WORLD REVIVE 英智 / Stage 宗 / 独角兽 Yume），其余竖版卡面与横幅仍占位待官方图"
+  ], detail: [
+    "新条目卡面/宣传图官方原图尚未取得，imgReady=false 显示待补占位，待核验下载后再置 true；未用截图/低清/旧卡顶替",
+    "国服与日服严格分服；纪念★4/★3 池不入★5 网格；来源逐条保留官方微博/TapTap/日服帮助页链接"
+  ], shots: [], code: [] },
+  { ver: "2.9.33", date: "2026-11-05", note: "修复键位显示bug，支持两种数据格式；夜色狂想活动移到往期" },
 { ver: "2.9.32", date: "2026-11-05", items: [
       "图鉴四五星卡面数据补齐：mao/jun/himeru/kanata 四角色共追加 64 张卡（五星 24 + 四星 40），含卡名、属性、来源、链接、未开花/开花双图",
       "卡面图片从云盘批量下载到本地 img/g4/ 和 img/g5/ 目录，G4 大部分就位，G5 部分缺失待后续补充",
@@ -6209,7 +6219,7 @@ function keysTag(s) {
         "游戏内站位（像游戏里 42135 那样摆，空位直接放数字）。"
       ] },
       { h: "更新日志", steps: [
-        "从下往上看每个版本改了什么。当前版本 v2.9.56。"
+        "从下往上看每个版本改了什么。当前版本 v2.9.57。"
       ] },
       { h: "使用教程", steps: [
         "就是这份完整说明，随时点开随时看。每个页面右上角也有本页教程。"
@@ -6259,7 +6269,7 @@ function keysTag(s) {
   function closeTut() { if (tutMask) { tutMask.remove(); tutMask = null; } }
   function maybeShowFirstTut() { if (localStorage.getItem("es-tut-v2")) return; localStorage.setItem("es-tut-v2", "1"); showTut("global"); }
   function init() {
-    $("libVer").textContent = "v2.9.56";
+    $("libVer").textContent = "v2.9.57";
     buildMobileNav();
     // 手机端「确定搜索」初始位置：右侧列表区域悬浮（用户指定），可拖动
     if (IS_MOBILE) {
@@ -6427,7 +6437,7 @@ function keysTag(s) {
 
 
 </script>
-<script src="latest-preview/data.js?v=20261106final10"></script>
+<script src="latest-preview/data.js?v=20261127final2"></script>
 <script>
 (function(){
   var PV_ASSET="latest-preview/";
@@ -6793,7 +6803,7 @@ function keysTag(s) {
           // 缩略图：优先用活动横幅，没有就放占位
           var imgHtml = "";
           if(b.img && b.imgReady){
-            imgHtml = '<div style="width:80px;height:45px;background:#e9edf3;border-radius:6px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center"><img src="'+PV_ASSET+b.img+'" style="max-width:100%;max-height:100%;object-fit:contain" onerror="this.parentNode.innerHTML=\'<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:10px&quot;>无图</div>\'"></div>';
+            imgHtml = '<div style="width:80px;height:45px;background:#e9edf3;border-radius:6px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center"><img src="'+PV_ASSET+b.img+'" style="max-width:100%;max-height:100%;object-fit:contain" onerror="if(this.parentNode){this.parentNode.innerHTML=\'<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:10px&quot;>无图</div>\'}"></div>';
           } else {
             imgHtml = '<div style="width:80px;height:45px;background:#f3f4f6;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:10px;flex-shrink:0">无图</div>';
           }
